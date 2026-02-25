@@ -1,0 +1,46 @@
+# Python virtual environment
+venv/
+*.pyc
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.coverage
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Environment
+.env
+.env.local
+local.settings.json
+
+# Build/Deployment
+build/
+dist/
+*.zip
+requirements/
+
+# Azure Functions
+.python_packages/
+bin/
+obj/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Testing
+htmlcov/
+.tox/
+
+# Temporary
+temp/
+tmp/

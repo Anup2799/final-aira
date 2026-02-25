@@ -1,0 +1,143 @@
+# ================================
+# OS-SPECIFIC JUNK FILES
+# ================================
+# macOS finder caches
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows thumbnail caches and recycle bin
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux temp files
+*~
+
+# ================================
+# EDITOR / IDE FOLDERS
+# ================================
+# VS Code settings (generally local)
+.vscode/
+.vscode-test/
+
+# JetBrains (PyCharm/WebStorm) project files
+.idea/
+*.iml
+
+# Vim/Emacs swap files
+*.swp
+*.swo
+
+# ================================
+# LOGS / TEMP / PID
+# ================================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+lerna-debug.log*
+*.pid
+*.seed
+*.pid.lock
+tmp/
+temp/
+
+# ================================
+# ENVIRONMENT VARIABLES (SECRETS)
+# Keep real secrets out of Git!
+# Commit an .env.example instead.
+# ================================
+.env
+.env.*
+!.env.example
+
+# Project-specific env files (seen in your tree)
+backend/.env
+frontend/.env.local
+
+# ================================
+# PYTHON (BACKEND)
+# ================================
+# Byte-compiled / cache files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Test/cache tools
+.pytest_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+.cache/
+
+# Type checkers / static analysis
+.mypy_cache/
+.pyre/
+.pytype/
+
+# Packaging / distribution
+build/
+dist/
+.eggs/
+*.egg-info/
+*.egg
+
+# Virtual environments (common names)
+venv/
+.venv/
+env/
+ENV/
+backend/venv/
+backend/.venv/
+
+# Framework-specific misc (safe to ignore)
+instance/
+**/migrations/__pycache__/
+
+# ================================
+# NODE / FRONTEND (Vite + TS)
+# ================================
+# Dependencies
+node_modules/
+frontend/node_modules/
+
+# Production build outputs
+dist/
+frontend/dist/
+
+# Vite cache
+.vite/
+
+# TypeScript incremental build info
+*.tsbuildinfo
+
+# Lint caches
+.eslintcache
+
+# Other tool caches (optional)
+.parcel-cache/
+.swc/
+.cache/
+
+# ================================
+# ASSET / BINARY ARTIFACTS
+# ================================
+# Compressed assets (often generated)
+*.gz
+*.br
+
+# ================================
+# DO NOT IGNORE (IMPORTANT TO COMMIT)
+# (Listed here as a reminder – not actual ignore rules)
+# - requirements.txt (Python deps)
+# - package.json / package-lock.json (Node deps lock)
+# - tsconfig*.json (TS config)
+# - vite.config.ts (Vite config)
+# - src/ and index.html (source code)
+# ================================

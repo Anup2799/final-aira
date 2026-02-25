@@ -1,0 +1,43 @@
+/* General styling for the form */
+body {
+    margin: 0;
+    background-color: #f4f7fa; /* Match theme background */
+}
+
+/* Style for the mandatory asterisk (*) to be red */
+.MuiFormLabel-root.MuiInputLabel-root.Mui-required.MuiFormLabel-asterisk.Mui-focused {
+    color: #dc3545 !important; /* Red color for the asterisk */
+}
+.MuiFormLabel-root.MuiInputLabel-root.Mui-required:not(.Mui-focused) .MuiFormLabel-asterisk {
+    color: #dc3545 !important; /* Red color for the asterisk */
+}
+
+/* Tighter spacing for User Details fields */
+.user-details-field {
+    margin-bottom: 8px !important; /* Reduced margin */
+}
+
+/* Markdown Table Styling (Kept clean) */
+.markdown-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+    margin-bottom: 16px;
+    font-family: "Poppins", sans-serif;
+}
+
+.markdown-content th, .markdown-content td {
+    border: 1px solid #e0e0e0;
+    padding: 10px 12px;
+    text-align: left;
+}
+
+.markdown-content th {
+    background-color: #e9ecef;
+    font-weight: 600;
+    color: #333;
+}
+
+.markdown-content tr:nth-child(even) {
+    background-color: #f9f9fa;
+}
