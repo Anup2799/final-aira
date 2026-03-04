@@ -35,10 +35,10 @@ const theme = createTheme({
           transition: 'background-color 0.3s ease, transform 0.1s ease',
         },
         containedPrimary: {
-            '&:hover': {
-                backgroundColor: '#004494',
-            }
-        }
+          '&:hover': {
+            backgroundColor: '#004494',
+          },
+        },
       },
     },
     MuiAccordionSummary: {
@@ -49,41 +49,40 @@ const theme = createTheme({
           padding: '10px 24px',
         },
         content: {
-            fontWeight: 600,
-            fontSize: '1.05rem',
-        }
+          fontWeight: 600,
+          fontSize: '1.05rem',
+        },
       },
     },
     MuiAccordionDetails: {
-        styleOverrides: {
-            root: {
-                padding: '16px 24px 16px 24px', // Tighter padding
-            }
-        }
+      styleOverrides: {
+        root: {
+          padding: '16px 24px 16px 24px',
+        },
+      },
     },
     MuiPaper: {
-        styleOverrides: {
-            root: {
-                borderRadius: '10px',
-                boxShadow: '0 4px 15px rgba(0,0,0,0.05)',
-            }
-        }
+      styleOverrides: {
+        root: {
+          borderRadius: '10px',
+          boxShadow: '0 4px 15px rgba(0,0,0,0.05)',
+        },
+      },
     },
     MuiFormControlLabel: {
-        styleOverrides: {
-            label: {
-                fontWeight: 400,
-            }
-        }
+      styleOverrides: {
+        label: {
+          fontWeight: 400,
+        },
+      },
     },
-    // Fix for Red Asterisk Color (MUI handles this via classes, but we ensure it's red)
     MuiFormLabel: {
-        styleOverrides: {
-            asterisk: {
-                color: '#dc3545', // Red color for mandatory fields
-            }
-        }
-    }
+      styleOverrides: {
+        asterisk: {
+          color: '#dc3545',
+        },
+      },
+    },
   },
 });
 
