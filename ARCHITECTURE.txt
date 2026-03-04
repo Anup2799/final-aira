@@ -1,0 +1,430 @@
+# AI Readiness Accelerator - Architecture & Design
+
+## System Architecture
+
+```
+┌─────────────────────────────────────────────────────────────────┐
+│                        Frontend Application                      │
+│                    (React / Next.js / Vue)                       │
+└────────────────────────┬────────────────────────────────────────┘
+                         │
+                         │ JSON POST Request
+                         │
+┌────────────────────────▼────────────────────────────────────────┐
+│                    API Gateway / FlaskAPI                       │
+│                   (http://localhost:8000)                       │
+└────────────────────────┬────────────────────────────────────────┘
+                         │
+                    ┌────┴────┐
+                    │          │
+        ┌───────────▼──┐  ┌───▼──────────────┐
+        │  FlaskAPI    │  │ Azure Functions  │
+        │  (Dev/Test)  │  │ (Production)     │
+        └───────────┬──┘  └───┬──────────────┘
+                    │         │
+                    └────┬────┘
+                         │
+                         │
+    ┌────────────────────┴─────────────────────┐
+    │       Application Layer                  │
+    │   ┌──────────────────────────────────┐  │
+    │   │  Input Validation & Processing   │  │
+    │   │  - Dimension name validation     │  │
+    │   │  - Required field checks         │  │
+    │   │  - Scope & department validation │  │
+    │   └──────────────────────────────────┘  │
+    │                   │                     │
+    │   ┌───────────────▼──────────────────┐  │
+    │   │  Evaluation Engine               │  │
+    │   │  - Level determination           │  │
+    │   │  - Band mapping                  │  │
+    │   │  - Prompt construction           │  │
+    │   └───────────────┬──────────────────┘  │
+    │                   │                     │
+    │   ┌───────────────▼──────────────────┐  │
+    │   │  Prompt Engineering              │  │
+    │   │  - System prompt (role + rules)  │  │
+    │   │  - Developer prompt (framework)  │  │
+    │   │  - User prompt (structured data) │  │
+    │   └───────────────┬──────────────────┘  │
+    └───────────────────┼─────────────────────┘
+                        │
+                        │ POST (System + Developer + User Prompts)
+                        │
+        ┌───────────────▼──────────────────┐
+        │  Azure OpenAI Service            │
+        │  Model: gpt-4o-mini              │
+        │  Temperature: 0.0 (deterministic)│
+        │  Max tokens: 4096                │
+        └───────────────┬──────────────────┘
+                        │
+                        │ JSON Response
+                        │
+    ┌───────────────────▼──────────────────┐
+    │    Response Processing               │
+    │  - JSON parsing & validation         │
+    │  - Structure verification            │
+    │  - Schema compliance check           │
+    └───────────────────┬──────────────────┘
+                        │
+                        │
+    ┌───────────────────▼──────────────────┐
+    │  Output Formatting                   │
+    │  - 7 Dimensions × 2 Initiatives each │
+    │  - Team assignments                  │
+    │  - Goal definitions                  │
+    │  - Band classifications              │
+    └───────────────────┬──────────────────┘
+                        │
+                        │
+        ┌───────────────▼──────────────────┐
+        │  Response / Storage               │
+        │  - Return JSON to frontend        │
+        │  - Optionally persist to DB       │
+        └───────────────────────────────────┘
+```
+
+## Data Flow
+
+### Input Processing
+```
+Frontend Form
+    ↓
+AcceleratorPlanInput (Pydantic validation)
+    ├─ customer_name: validated
+    ├─ domain: optional, preserved
+    ├─ department: optional, determines scope
+    ├─ scope: auto-determined if not provided
+    └─ dimensions[7]:
+        ├─ name: exact match against DIMENSION_NAMES
+        ├─ option: text for level determination
+        └─ comments: narrative enrichment
+    ↓
+validate_input()
+    ├─ 7 dimensions required
+    ├─ Exact dimension name matching
+    ├─ No empty option text
+    └─ Scope/department consistency
+    ↓
+determine_level_from_option() for each dimension
+    ├─ Semantic similarity matching
+    ├─ Maps to single level (1-5)
+    └─ Comments don't change level
+    ↓
+Validated & Enriched Input Ready for LLM
+```
+
+### Prompt Construction
+```
+dimension_definitions (from helpers)
+    ↓
+format_dimension_definitions_for_prompt()
+    ├─ 7 dimension definitions
+    ├─ 5 levels per dimension
+    └─ Formatted as numbered list
+    ↓
+System Prompt (get_system_prompt())
+    ├─ Role: AI Strategy Advisor
+    ├─ Authority Hierarchy
+    ├─ Deterministic Evaluation
+    ├─ Progression Discipline
+    ├─ Initiative Integrity
+    ├─ Output Discipline
+    └─ Guardrails
+    ↓
+Developer Prompt (get_developer_prompt())
+    ├─ Segment 1: Core Framework
+    ├─ Segment 2: Dimension Levels (injected)
+    ├─ Segment 3: Input Structure
+    ├─ Segment 4: Level Assignment Rules
+    ├─ Segment 5: Band Mapping
+    ├─ Segment 6: Team Definitions
+    ├─ Segment 7: ZenseAI.Data Modules
+    ├─ Segment 8: Band Focus
+    ├─ Segment 9: Scope Rules
+    ├─ Segment 10: Domain Grounding
+    ├─ Segment 11: Guardrails
+    └─ Segment 12: Output Format
+    ↓
+User Prompt (get_user_prompt())
+    └─ JSON from validated input
+    ↓
+[System] + [Developer] + [User] Prompts → Azure OpenAI
+```
+
+### Azure OpenAI Processing
+```
+AzureOpenAIClient.generate_assessment()
+    ├─ Initialize AzureOpenAI(api_key, endpoint, api_version)
+    ├─ Call client.chat.completions.create()
+    │   ├─ model: gpt-4o-mini
+    │   ├─ temperature: 0.0 (deterministic)
+    │   ├─ max_tokens: 4096
+    │   └─ messages: [system, user with developer+input]
+    ├─ Extract content from response
+    └─ Return raw JSON string
+    ↓
+validate_json_response()
+    ├─ Strip markdown wrappers (```json...```)
+    ├─ Parse JSON
+    └─ Return parsed dict or None
+    ↓
+7 Dimensions with 2 initiatives each
+```
+
+### Output Generation
+```
+Parsed LLM Response (JSON)
+    ↓
+AcceleratorPlanOutput Construction
+    ├─ customer_name: from input
+    ├─ scope: determined from department
+    ├─ department: from input (null if org-wide)
+    ├─ domain: from input (null if not provided)
+    └─ dimensions[7]:
+        ├─ dimension_name: from LLM
+        ├─ level: 1-5 from LLM
+        ├─ band: Emerging/Developing/Advanced (from level)
+        ├─ goal: next-level progression objective from LLM
+        ├─ teams: list of assigned teams from LLM
+        └─ initiatives[2]:
+            ├─ title: initiative name from LLM
+            └─ description: 3-sentence WHAT/WHO/HOW/OUTCOME from LLM
+    ↓
+Pydantic Validation (model_dump() → JSON)
+    ↓
+Return to Frontend / Store in Database
+```
+
+## Component Details
+
+### Evaluation Engine (`src/engines/evaluation_engine.py`)
+
+**Main Method: `evaluate(input_data)`**
+
+1. **Input Validation**
+   - Calls `validate_input()`
+   - Checks all 7 dimensions present
+   - Validates dimension names
+   - Ensures required fields
+
+2. **Level Determination**
+   - For each dimension, calls `determine_level_from_option()`
+   - Uses semantic similarity matching
+   - Maps option text to closest level (1-5)
+   - Logs level assignments
+
+3. **Prompt Construction**
+   - Gets system prompt
+   - Formats dimension definitions
+   - Gets developer prompt with definitions
+   - Constructs user prompt from input JSON
+
+4. **Azure OpenAI Call**
+   - Initializes AzureOpenAIClient
+   - Calls `generate_assessment()`
+   - Receives raw response text
+
+5. **Response Parsing**
+   - Calls `validate_json_response()`
+   - Strips markdown wrappers
+   - Parses JSON
+
+6. **Output Building**
+   - Creates DimensionOutput objects
+   - Creates Initiative objects
+   - Constructs AcceleratorPlanOutput
+   - Returns typed output
+
+### Level Mapper (`src/helpers/level_mapper.py`)
+
+**Key Functions:**
+
+- `semantic_similarity(a, b)` - Uses SequenceMatcher for string similarity
+- `determine_level_from_option(dimension_name, option_text, definitions)` - Main level assignment
+  - Calculates similarity for all 5 levels
+  - Returns highest-scoring level
+  - No blending or intermediate levels
+- `level_to_band(level)` - Maps level → band
+  - 1-2 → Emerging
+  - 3 → Developing
+  - 4-5 → Advanced
+
+### Prompt Templates (`src/helpers/prompt_templates.py`)
+
+**Three-Layer Strategy:**
+
+1. **System Prompt** (~800 words)
+   - Role and authority hierarchy
+   - Governing principles
+   - Output discipline
+
+2. **Developer Prompt** (~3000 words)
+   - 12 segments with authoritative rules
+   - Dimension definitions (injected)
+   - Framework specifications
+
+3. **User Prompt**
+   - Structured JSON from frontend
+   - No additional formatting needed
+
+### Validators (`src/helpers/validators.py`)
+
+- `validate_input(input_data)` - Main validation function
+  - Returns (is_valid, error_message) tuple
+  - Checks customer_name, dimensions count, names, options
+  - Validates scope and department
+- `validate_scope_and_department()` - Optional scope validation
+
+### Dimension Definitions (`src/helpers/dimension_definitions.py`)
+
+**Authoritative Definitions:**
+
+7 Dimensions × 5 Levels (35 level definitions):
+
+1. AI Literacy & Adoption
+2. Data Quality & Accessibility
+3. Use Cases & Implementation
+4. Technology & Platforms
+5. Process Maturity
+6. Governance & Risk
+7. Vision & Value
+
+Each with exact descriptions for levels 1-5.
+
+## Integration Details
+
+### Azure OpenAI Client (`src/integrations/azure_openai.py`)
+
+```python
+class AzureOpenAIClient:
+    def __init__(self, settings: Settings)
+        # Initialize with credentials from settings
+    
+    def generate_assessment(...)
+        # Make API call with 3-layer prompts
+        # Returns raw response text
+    
+    def validate_json_response(response: str)
+        # Parse JSON, strip markdown, return dict
+```
+
+**Error Handling:**
+- Connection errors logged and re-raised
+- JSON parsing errors return None
+- All errors include context logging
+
+### FlaskAPI Application (`src/api/app.py`)
+
+**Endpoints:**
+
+- `GET /health` - Health check
+- `POST /api/v1/accelerator-plan` - Main endpoint
+- `GET /api/v1/dimensions` - Metadata
+- `GET /api/v1/teams` - Team list
+
+**Error Handling:**
+- 400 - Validation errors (ValueError)
+- 500 - Processing errors (Exception)
+- All errors logged with context
+
+### Azure Functions Wrapper (`azure_functions/accelerator_plan_http/__init__.py`)
+
+**Differences from FlaskAPI:**
+
+- Uses `azure.functions` HTTP trigger
+- Same business logic (evaluation_engine)
+- HTTP response format differs
+- Deployed to Azure infrastructure
+
+**Configuration:**
+- `function_app.json` - Function binding
+- `host.json` - Runtime configuration
+- `local.settings.json` - Local development settings
+
+## Scalability Considerations
+
+### FlaskAPI (Development/Small Scale)
+- Single process, multi-threaded
+- Good for development and testing
+- Can scale with uvicorn workers
+
+### Azure Functions (Production/Scaling)
+- Serverless, auto-scaling
+- Pay-per-execution
+- Suitable for variable load
+- Supports queue/event triggers for async
+
+### Performance
+- Single request: 3-10 seconds (Azure OpenAI API latency)
+- Bottleneck: Azure OpenAI model inference
+- Caching opportunity: Cache LLM responses for identical inputs
+
+## Security Considerations
+
+### Credentials
+- Store in environment variables (never hardcode)
+- Use Azure Key Vault in production
+- Rotate API keys regularly
+
+### Input Validation
+- Strict schema validation (Pydantic)
+- Dimension name whitelist
+- No code injection vectors
+
+### Output Sanitization
+- PII guardrail in prompt (developer prompt)
+- No vendor prescriptions (guardrail)
+- No legal advice (guardrail)
+
+### API Security
+- CORS middleware for frontend integration
+- HTTPS in production
+- API key authentication (optional, for production)
+
+## Testing Strategy
+
+### Unit Testing
+- Validate input schema
+- Test level determination logic
+- Test prompt formatting
+- Test response parsing
+
+### Integration Testing
+- Full request → response flow
+- Azure OpenAI API calls
+- Response validation
+
+### Load Testing
+- Concurrent request handling
+- Azure OpenAI quota management
+- Timeout configuration
+
+## Future Enhancements
+
+1. **Async Processing**
+   - Use Azure Queue Storage for queuing
+   - Background job processing
+
+2. **Caching**
+   - Cache LLM responses for identical inputs
+   - Reduce Azure OpenAI API costs
+
+3. **Database Storage**
+   - Azure SQL Database or Cosmos DB
+   - Audit trail and versioning
+
+4. **Monitoring & Analytics**
+   - Application Insights integration
+   - Track assessment metrics
+   - Monitor API performance
+
+5. **Advanced Features**
+   - Benchmarking against peers
+   - Multi-quarter roadmap generation
+   - Cost estimation for initiatives
+
+6. **Frontend Integration**
+   - React/Next.js UI
+   - Form builder for Q&A
+   - Real-time assessment visualization

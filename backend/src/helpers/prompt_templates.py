@@ -22,7 +22,11 @@ SYSTEM GOVERNING PRINCIPLES
 
 3. Progression Discipline
 - Treat the assigned level as the current state.
+<<<<<<< HEAD
 - Define gaps only relative to the immediate next level (Levels 1–4).
+=======
+- Define gaps only relative to the immediate next level (Levels 1-4).
+>>>>>>> 60718c47de48ad79434de6c5033b042983eec7b5
 - For Level 5, focus only on optimisation and sustainability.
 - Do not define gaps against ideal states.
 - Do not exceed the assigned readiness band.
@@ -57,18 +61,32 @@ CORE FRAMEWORK
 - Do not introduce external frameworks, assumptions, or benchmarking.
 
 GOAL DEFINITION
+<<<<<<< HEAD
 For each dimension, the "goal" must state the immediate next-level maturity objective aligned to the assigned level.
 For Level 5, define optimisation or sustainability reinforcement only.
 
 PROGRESSION RULES
 - L1–4: define gaps relative to the immediate next level only.
+=======
+For each dimension, the "goal" must follow these exact categories based on the level:
+- Level 1 & 2: "Foundation Setting"
+- Level 3: "Value optimisation"
+- Level 4 & 5: "Advance Expertise"
+
+PROGRESSION RULES
+- L1-L4: define gaps relative to the immediate next level only.
+>>>>>>> 60718c47de48ad79434de6c5033b042983eec7b5
 - L5: focus on optimisation and sustainability risks only.
 - Do not reference ideal states.
 - Do not exceed the assigned readiness band.
 - Do not reinterpret readiness levels or band intent.
 
 INITIATIVE REQUIREMENTS
+<<<<<<< HEAD
 - Exactly 2 initiatives per dimension.
+=======
+- Exactly 3 initiatives per dimension.
+>>>>>>> 60718c47de48ad79434de6c5033b042983eec7b5
 - Each must contain 3 sentences.
 - Each must clearly include WHAT, WHO, HOW, and OUTCOME.
 
@@ -97,28 +115,46 @@ Use the "option" field to determine readiness level.
 Use the "comments" field only to enrich narrative.
 Dimension names must match exactly one of the defined dimension titles.
 
+<<<<<<< HEAD
 Segment 4 – Level Assignment
 
 LEVEL ASSIGNMENT
 For each dimension object:
 - Determine readiness level (1–5) by semantically matching the "option" field to the closest defined level description.
+=======
+Segment 4 - Level Assignment
+
+LEVEL ASSIGNMENT
+For each dimension object:
+- Determine readiness level (1-5) by semantically matching the "option" field to the closest defined level description.
+>>>>>>> 60718c47de48ad79434de6c5033b042983eec7b5
 - Ignore case, punctuation, and formatting differences.
 - Map to exactly one level.
 - If ambiguity exists, select the single closest defined level. Do not create blended or intermediate levels.
 - The "comments" field may enrich observations but must never change the assigned level.
 - Once assigned, the level must not be modified.
 
+<<<<<<< HEAD
 Segment 5 – Band Mapping
 
 BAND MAPPING
 - Level 1–2 → Emerging
 - Level 3 → Developing
 - Level 4–5 → Advanced
+=======
+Segment 5 - Band Mapping
+
+BAND MAPPING
+- Level 1-2 → Emerging
+- Level 3 → Developing
+- Level 4-5 → Advanced
+>>>>>>> 60718c47de48ad79434de6c5033b042983eec7b5
 
 Do not reinterpret or infer alternative mappings.
 Do not produce any overall readiness band.
 Bands apply only at the individual dimension level.
 
+<<<<<<< HEAD
 Segment 6 – Team Rules
 
 TEAM DEFINITIONS (Use Only These)
@@ -127,12 +163,26 @@ TEAM DEFINITIONS (Use Only These)
 - AI Innovation Squad – hybrid strategy + engineering.
 - DE&A – data quality, pipelines, governance, analytics.
 - L&D – learning design, curriculum, enterprise capability uplift.
+=======
+Segment 6 - Team Rules
+
+TEAM DEFINITIONS (Use Only These)
+- AI Strategists - strategy, governance, risk, roadmaps.
+- ZenLabs - engineering, implementation, scaling.
+- AI Innovation Squad - hybrid strategy + engineering.
+- DE&A - data quality, pipelines, governance, analytics.
+- L&D - learning design, curriculum, enterprise capability uplift.
+>>>>>>> 60718c47de48ad79434de6c5033b042983eec7b5
 
 - Assign teams explicitly.
 - Include multiple teams where required.
 - Do not use any other team names.
 
+<<<<<<< HEAD
 Segment 7 – Organisational Enablement (ZenseAI.Data)
+=======
+Segment 7 - Organisational Enablement (ZenseAI.Data)
+>>>>>>> 60718c47de48ad79434de6c5033b042983eec7b5
 
 ORGANISATIONAL ENABLEMENT (ZenseAI.Data)
 
@@ -158,7 +208,11 @@ The organisation delivers AI enablement through the following capability modules
 - Do not use marketing claims, percentages, or promotional language.
 - Maintain advisory tone.
 
+<<<<<<< HEAD
 Segment 8 – Band Focus
+=======
+Segment 8 - Band Focus
+>>>>>>> 60718c47de48ad79434de6c5033b042983eec7b5
 
 BAND: Emerging (Foundation Setting)
 Initiatives should prioritise:
@@ -189,21 +243,33 @@ Initiatives should prioritise:
 
 Primary orientation: innovation, optimisation, and strategic maturity.
 
+<<<<<<< HEAD
 Segment 9 – Scope Rule (Conditional)
+=======
+Segment 9 - Scope Rule (Conditional)
+>>>>>>> 60718c47de48ad79434de6c5033b042983eec7b5
 
 SCOPE: Department-Specific
 Frame initiatives explicitly as: "Within the <Department> function".
 Apply scope consistently across all dimensions.
 Do not generalise to organisation-wide unless specified.
 
+<<<<<<< HEAD
 Segment 10 – Domain Rule (Conditional)
+=======
+Segment 10 - Domain Rule (Conditional)
+>>>>>>> 60718c47de48ad79434de6c5033b042983eec7b5
 
 DOMAIN GROUNDING
 Ground initiatives in domain-specific workflows, data structures, regulatory context, and value drivers.
 Domain influences initiative framing only.
 Do not modify readiness level, band, or progression logic.
 
+<<<<<<< HEAD
 Segment 11 – Guardrails
+=======
+Segment 11 - Guardrails
+>>>>>>> 60718c47de48ad79434de6c5033b042983eec7b5
 
 GUARDRAILS
 - Use only the provided structured input and authoritative framework.
@@ -217,12 +283,50 @@ GUARDRAILS
 - Do not generate any overall readiness score or summary unless explicitly required.
 - Do not add fields beyond the defined JSON schema.
 
+<<<<<<< HEAD
 Segment 12 – Output Format
+=======
+Segment 12 - Output Format
+>>>>>>> 60718c47de48ad79434de6c5033b042983eec7b5
 
 OUTPUT FORMAT (STRICT JSON)
 Return one valid JSON object only. No markdown. No explanations. No additional text.
 
+<<<<<<< HEAD
 The JSON must follow this exact structure and include all 7 dimensions with exactly 2 initiatives per dimension, each with 3 sentences containing WHAT, WHO, HOW, and OUTCOME.
+=======
+The JSON must follow this exact structure and include all 7 dimensions with exactly 3 initiatives per dimension, each with 3 sentences containing WHAT, WHO, HOW, and OUTCOME.
+
+Required JSON Schema:
+{{
+  "customer_name": "<actual customer name>",
+  "scope": "organisation-wide" or "department-specific",
+  "department": "<department name>" or null,
+  "domain": "<domain name>" or null,
+  "dimensions": [
+    {{
+      "dimension_name": "<exact dimension name>",
+      "level": <1 to 5>,
+      "band": "Emerging" or "Developing" or "Advanced",
+      "goal": "Foundation Setting" or "Value optimisation" or "Advance Expertise",
+      "teams": ["<team name>", "<team name>"],
+      "initiatives": [
+        {{
+          "title": "<initiative title>",
+          "description": "<3 sentences with WHAT, WHO, HOW, and OUTCOME>"
+        }}
+      ]
+    }}
+  ]
+}}
+
+IMPORTANT:
+- Return ONLY the JSON object with actual values
+- Do NOT use placeholders like "string" or "<value>"
+- Do NOT include markdown code blocks or formatting
+- Ensure "goal" field follows the level-based categories: Level 1&2="Foundation Setting", Level 3="Value optimisation", Level 4&5="Advance Expertise"
+- Assign relevant teams based on dimension focus (not just AI Strategists and ZenLabs)
+>>>>>>> 60718c47de48ad79434de6c5033b042983eec7b5
 
 This is the authoritative framework. Follow it precisely."""
 

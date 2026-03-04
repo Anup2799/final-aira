@@ -78,6 +78,7 @@ class AzureOpenAIClient:
             Parsed JSON as dict, or None if invalid
         """
         try:
+<<<<<<< HEAD
             # Try to extract JSON from response (may contain markdown)
             if response.strip().startswith("```json"):
                 response = response[7:]  # Remove ```json
@@ -93,4 +94,64 @@ class AzureOpenAIClient:
 
         except json.JSONDecodeError as e:
             logger.error(f"Invalid JSON in response: {str(e)}")
+=======
+            if not response:
+                logger.error("Empty response received")
+                return None
+                
+            # Clean the response
+            cleaned = response.strip()
+            
+            # Log first 500 chars for debugging
+            logger.info(f"Raw response (first 500 chars): {cleaned[:500]}")
+            
+            # Remove markdown code blocks
+            if cleaned.startswith("```json"):
+                cleaned = cleaned[7:]
+            elif cleaned.startswith("```"):
+                cleaned = cleaned[3:]
+            
+            if cleaned.endswith("```"):
+                cleaned = cleaned[:-3]
+            
+            # Remove leading/trailing whitespace and newlines
+            cleaned = cleaned.strip()
+            
+            # Find the first { and last } to extract JSON object
+            start_idx = cleaned.find('{')
+            end_idx = cleaned.rfind('}')
+            
+            if start_idx == -1 or end_idx == -1:
+                logger.error(f"No JSON braces found in response. First 300 chars: {cleaned[:300]}")
+                return None
+            
+            json_str = cleaned[start_idx:end_idx + 1]
+            
+            # Validate it looks like proper JSON
+            if not json_str.strip().startswith('{') or not json_str.strip().endswith('}'):
+                logger.error("Extracted JSON doesn't have proper braces")
+                return None
+            
+            parsed = json.loads(json_str)
+            
+            # Verify it's a dictionary with expected fields
+            if not isinstance(parsed, dict):
+                logger.error("Parsed response is not a dictionary")
+                return None
+                
+            if "customer_name" not in parsed:
+                logger.error(f"Parsed response missing customer_name. Keys: {list(parsed.keys())}")
+                return None
+            
+            logger.info(f"Valid JSON response parsed ({len(json_str)} chars)")
+            return parsed
+
+        except json.JSONDecodeError as e:
+            logger.error(f"JSON decode error: {str(e)}")
+            logger.error(f"Response excerpt: {response[:500]}...")
+            return None
+        except Exception as e:
+            logger.error(f"Unexpected error parsing response: {str(e)}")
+            logger.error(f"Response type: {type(response)}, length: {len(response) if response else 0}")
+>>>>>>> 60718c47de48ad79434de6c5033b042983eec7b5
             return None
