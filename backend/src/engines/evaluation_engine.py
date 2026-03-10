@@ -65,17 +65,6 @@ class EvaluationEngine:
             logger.info(f"  {dimension.name}: Level {level}")
 
         # Step 3: Build prompts
-<<<<<<< HEAD
-        dimension_defs_text = format_dimension_definitions_for_prompt(
-            self.dimension_definitions
-        )
-        system_prompt = get_system_prompt()
-        developer_prompt = get_developer_prompt(dimension_defs_text)
-
-        # Prepare user input as JSON
-        user_input_json = input_data.model_dump_json(exclude_none=True)
-        user_prompt = get_user_prompt(user_input_json)
-=======
         try:
             dimension_defs_text = format_dimension_definitions_for_prompt(
                 self.dimension_definitions
@@ -101,7 +90,6 @@ class EvaluationEngine:
             import traceback
             logger.error(f"Traceback: {traceback.format_exc()}")
             raise
->>>>>>> 60718c47de48ad79434de6c5033b042983eec7b5
 
         # Step 4: Call Azure OpenAI
         logger.info("Calling Azure OpenAI for assessment generation")
@@ -113,28 +101,19 @@ class EvaluationEngine:
         parsed_response = self.openai_client.validate_json_response(response_text)
         if not parsed_response:
             logger.error("Failed to parse OpenAI response as JSON")
-<<<<<<< HEAD
-=======
             logger.error(f"Response preview: {response_text[:500]}...")
->>>>>>> 60718c47de48ad79434de6c5033b042983eec7b5
             raise ValueError("Invalid response format from Azure OpenAI")
 
         # Step 6: Build output object
         try:
-<<<<<<< HEAD
-=======
             logger.info(f"Building output from parsed response with {len(parsed_response.get('dimensions', []))} dimensions")
->>>>>>> 60718c47de48ad79434de6c5033b042983eec7b5
             output = self._build_output(input_data, parsed_response)
             logger.info(f"Assessment complete for {input_data.customer_name}")
             return output
         except Exception as e:
             logger.error(f"Failed to build output: {str(e)}")
-<<<<<<< HEAD
-=======
             logger.error(f"Parsed response type: {type(parsed_response)}")
             logger.error(f"Parsed response keys: {list(parsed_response.keys()) if isinstance(parsed_response, dict) else 'Not a dict'}")
->>>>>>> 60718c47de48ad79434de6c5033b042983eec7b5
             raise
 
     def _build_output(
@@ -173,11 +152,6 @@ class EvaluationEngine:
             level = dim_data.get("level", 1)
             band = level_to_band(level)
             
-<<<<<<< HEAD
-            # Extract teams from initiatives or use default
-            teams = dim_data.get("teams", ["AI Strategists", "ZenLabs"])
-            if isinstance(teams, str):
-=======
             # Extract teams or assign based on dimension
             teams = dim_data.get("teams")
             if not teams or (isinstance(teams, list) and set(teams) == {"AI Strategists", "ZenLabs"}):
@@ -199,7 +173,6 @@ class EvaluationEngine:
                 else:
                     teams = ["AI Strategists", "ZenLabs"]
             elif isinstance(teams, str):
->>>>>>> 60718c47de48ad79434de6c5033b042983eec7b5
                 teams = [teams]
             
             # Convert initiatives format
@@ -229,11 +202,7 @@ class EvaluationEngine:
                 dimension_name=dimension_name,
                 level=level,
                 band=band,
-<<<<<<< HEAD
-                goal=dim_data.get("goal", ""),
-=======
                 goal=dim_data.get("goal", "") or self._generate_default_goal(dimension_name, level),
->>>>>>> 60718c47de48ad79434de6c5033b042983eec7b5
                 teams=teams,
                 initiatives=initiatives,
             )
@@ -255,8 +224,6 @@ class EvaluationEngine:
 
         return output
 
-<<<<<<< HEAD
-=======
     def _generate_default_goal(self, dimension_name: str, level: int) -> str:
         """
         Generate a default goal statement for a dimension based on its level.
@@ -278,7 +245,6 @@ class EvaluationEngine:
         else:  # level 4 or 5
             return "Advance Expertise"
 
->>>>>>> 60718c47de48ad79434de6c5033b042983eec7b5
     def validate_output_structure(self, output: dict) -> bool:
         """
         Validate output structure against schema.
@@ -311,11 +277,7 @@ class EvaluationEngine:
             if not all(field in dim for field in required_dim_fields):
                 return False
 
-<<<<<<< HEAD
-            if len(dim.get("initiatives", [])) != 2:
-=======
             if len(dim.get("initiatives", [])) != 3:
->>>>>>> 60718c47de48ad79434de6c5033b042983eec7b5
                 return False
 
             for initiative in dim["initiatives"]:

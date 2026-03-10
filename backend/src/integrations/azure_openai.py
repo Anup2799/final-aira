@@ -78,23 +78,6 @@ class AzureOpenAIClient:
             Parsed JSON as dict, or None if invalid
         """
         try:
-<<<<<<< HEAD
-            # Try to extract JSON from response (may contain markdown)
-            if response.strip().startswith("```json"):
-                response = response[7:]  # Remove ```json
-            if response.strip().startswith("```"):
-                response = response[3:]  # Remove ```
-            if response.strip().endswith("```"):
-                response = response[:-3]  # Remove trailing ```
-
-            response = response.strip()
-            parsed = json.loads(response)
-            logger.info(f"Valid JSON response parsed ({len(response)} chars)")
-            return parsed
-
-        except json.JSONDecodeError as e:
-            logger.error(f"Invalid JSON in response: {str(e)}")
-=======
             if not response:
                 logger.error("Empty response received")
                 return None
@@ -153,5 +136,4 @@ class AzureOpenAIClient:
         except Exception as e:
             logger.error(f"Unexpected error parsing response: {str(e)}")
             logger.error(f"Response type: {type(response)}, length: {len(response) if response else 0}")
->>>>>>> 60718c47de48ad79434de6c5033b042983eec7b5
             return None
